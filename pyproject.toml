@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dealhound"
+version = "0.1.0"
+description = "Watches Craigslist and Facebook Marketplace for used cars that match your filters and pings your phone."
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+facebook = ["playwright>=1.45"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+dealhound = "dealhound.main:cli"
+
+[tool.setuptools]
+packages = ["dealhound"]

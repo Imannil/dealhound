@@ -1,0 +1,31 @@
+# Copy to config.yaml and edit. config.yaml is git-ignored.
+
+interval_minutes: 10       # how often to check
+jitter_seconds: 60         # random extra wait so checks aren't perfectly regular
+alert_on_first_run: false  # first run just remembers what's already listed
+
+craigslist_enabled: true
+facebook_enabled: false    # turn on after `dealhound fb-login` (read the risks in README)
+
+notify:
+  method: ntfy             # ntfy | telegram | console
+  topic: change-me-to-a-long-random-name   # your private ntfy topic
+
+searches:
+  - name: honda-civic
+    query: "honda civic"       # free text; leave "" for any car. Add more searches for other models.
+    min_price: 4000
+    max_price: 12000
+    min_year: 2012
+    max_year: 2020
+    max_mileage: 120000
+    title_status: clean        # clean | salvage | rebuilt | parts | lien | missing | null (any)
+    owner_only: true           # skip dealers
+    exclude_keywords: ["no title", "mechanic special", "trade only"]
+    craigslist:
+      site: seattle            # subdomain: https://seattle.craigslist.org
+      postal: "98101"
+      distance_miles: 40
+    facebook:
+      location: seattle        # slug from facebook.com/marketplace/<slug>/
+      radius_km: 65
