@@ -61,9 +61,11 @@ def test_craigslist_url():
 
 def test_craigslist_parse():
     rows = craigslist.parse_results((FIX / "craigslist_search.html").read_text(), "s")
-    assert [r.id for r in rows] == ["7801234567", "7801234568"]
+    assert [r.id for r in rows] == ["7801234567", "7801234568", "tLELEK4EDQp447Sryqbou6"]
     r = rows[0]
     assert (r.price, r.year, r.mileage, r.location) == (11500, 2016, 85000, "Capitol Hill")
+    new_style = rows[2]  # craigslist.org/view/d/<slug>/<id> links (late 2026 format)
+    assert (new_style.price, new_style.year, new_style.mileage) == (8900, 2016, 46500)
 
 
 def test_facebook_url():
@@ -111,7 +113,7 @@ class FakeNotifier:
 
 def test_first_run_seeds_then_alerts_only_new(monkeypatch):
     html = (FIX / "craigslist_search.html").read_text()
-    pages = [html, html.replace("7801234567", "7809999999")]
+    pages = [html, html.replace("7801234567", "7809999999")]  # one new clean listing
 
     def fake_fetch(search):
         return craigslist.parse_results(pages.pop(0), search.name)

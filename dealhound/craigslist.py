@@ -29,7 +29,9 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-_ID_RE = re.compile(r"/(\d{8,})\.html")
+# Old links end in /1234567890.html; since late 2026 they look like
+# https://www.craigslist.org/view/d/<slug>/<alphanumeric id>.
+_ID_RE = re.compile(r"/(\d{8,})\.html|/view/d/[^/]+/([A-Za-z0-9]+)/?(?:[?#]|$)")
 
 
 def build_url(search: Search) -> str:
@@ -70,6 +72,7 @@ def parse_results(html: str, search_name: str = "") -> list[Listing]:
         m = _ID_RE.search(url)
         if not m:
             continue
+        listing_id = m.group(1) or m.group(2)
         title_el = li.select_one(".title")
         title = (title_el.get_text(strip=True) if title_el else li.get("title", "")).strip()
         price_el = li.select_one(".price")
@@ -77,7 +80,7 @@ def parse_results(html: str, search_name: str = "") -> list[Listing]:
         out.append(
             Listing(
                 source="craigslist",
-                id=m.group(1),
+                id=listing_id,
                 url=url,
                 title=title,
                 price=parse_price(price_el.get_text() if price_el else ""),
